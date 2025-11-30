@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dyslexia Helper – All-in-One</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Simple, clean styling -->
+  <style>
+    :root {
+      --bg-color: #111827;
+      --card-color: #1f2937;
+      --accent-color: #60a5fa;
+      --accent-color-soft: rgba(96, 165, 250, 0.15);
+      --text-color: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger-color: #f97373;
+      --success-color: #34d399;
+      --font-size-base: 18px;
+      --line-height-base: 1.7;
+      --letter-spacing-base: 0.02em;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #000 100%);
+      color: var(--text-color);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      letter-spacing: var(--letter-spacing-base);
+    }
+
+    .app-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1rem 2rem;
+    }
+
+    header {
+      margin-bottom: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+
+    header p {
+      margin: 0.1rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .profile-box {
+      border-radius: 0.8rem;
+      border: 1px solid #374151;
+      background: #020617;
+      padding: 0.4rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 180px;
+    }
+
+    .profile-box label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    #profileSelect {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: var(--text-color);
+      padding: 0.25rem 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    #addProfileBtn {
+      margin-top: 0.3rem;
+      align-self: flex-end;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-button {
+      flex: 1 1 150px;
+      border: 1px solid #374151;
+      background: #020617;
+      padding: 0.6rem 0.75rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .nav-button span.icon {
+      font-size: 1rem;
+    }
+
+    .nav-button:hover {
+      background: #020617;
+      border-color: var(--accent-color);
+      color: var(--text-color);
+      transform: translateY(-1px);
+    }
+
+    .nav-button.active {
+      background: var(--accent-color-soft);
+      border-color: var(--accent-color);
+      color: var(--text-color);
+    }
+
+    .content-card {
+      background: var(--card-color);
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid #374151;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      min-height: 320px;
+    }
+
+    .section-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .section-subtitle {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: var(--text-color);
+      resize: vertical;
+      min-height: 100px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    textarea:focus,
+    input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 1px var(--accent-color-soft);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: var(--text-color);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    }
+
+    .btn.small {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .btn.primary {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #0b1120;
+      font-weight: 600;
+    }
+
+    .btn.primary:hover {
+      background: #3b82f6;
+    }
+
+    .btn.secondary:hover {
+      background: #030712;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(1px);
+    }
+
+    .btn.voice-active {
+      border-color: var(--accent-color);
+      background: var(--accent-color-soft);
+      color: var(--text-color);
+    }
+
+    .small-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.4rem 0 0.75rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .status-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .status-text.positive {
+      color: var(--success-color);
+    }
+
+    .status-text.negative {
+      color: var(--danger-color);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .two-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-controls {
+        width: 100%;
+      }
+      .profile-box {
+        flex: 1;
+      }
+    }
+
+    .list-card {
+      border-radius: 0.8rem;
+      border: 1px solid #374151;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.5rem;
+      background: #020617;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .list-card:hover {
+      border-color: var(--accent-color);
+      background: #020617;
+    }
+
+    .list-card-title {
+      font-weight: 600;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      color: var(--text-muted);
+    }
+
+    .practice-box {
+      border-radius: 0.8rem;
+      border: 1px dashed #4b5563;
+      padding: 0.75rem 0.9rem;
+      background: #020617;
+      margin-bottom: 0.75rem;
+    }
+
+    .practice-word {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill-toggle {
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #020617;
+      color: var(--text-muted);
+    }
+
+    .pill-toggle.active {
+      background: var(--accent-color-soft);
+      border-color: var(--accent-color);
+      color: var(--text-color);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+
+  <!-- OCR Library (Tesseract.js) via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Dyslexia Helper</h1>
+          <p>All-in-one reading, writing, listening, and practice tool – designed to be simple and calm.</p>
+        </div>
+        <div class="header-controls">
+          <div class="profile-box">
+            <label for="profileSelect">Profile</label>
+            <select id="profileSelect"></select>
+            <button class="btn small secondary" id="addProfileBtn">＋ Add profile</button>
+          </div>
+          <button class="btn small secondary" id="voiceBtn" title="Use voice commands">
+            🎙 Voice
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+      <button class="nav-button active" data-section="readSection">
+        <span class="icon">📖</span> Read to Me
+      </button>
+      <button class="nav-button" data-section="scanSection">
+        <span class="icon">📷</span> Scan &amp; Read
+      </button>
+      <button class="nav-button" data-section="writeSection">
+        <span class="icon">✍️</span> Write Helper
+      </button>
+      <button class="nav-button" data-section="audioSection">
+        <span class="icon">🎧</span> Audiobooks
+      </button>
+      <button class="nav-button" data-section="practiceSection">
+        <span class="icon">⭐</span> Practice Coach
+      </button>
+      <button class="nav-button" data-section="settingsSection">
+        <span class="icon">⚙️</span> Comfort Settings
+      </button>
+      <button class="nav-button" data-section="progressSection">
+        <span class="icon">📊</span> Progress
+      </button>
+    </nav>
+
+    <!-- Main Card -->
+    <div class="content-card">
+
+      <!-- READ TO ME -->
+      <section id="readSection">
+        <h2 class="section-title">Read to Me</h2>
+        <p class="section-subtitle">
+          Paste or type any text. Press <strong>Play</strong> to hear it. Adjust the speed to what feels calm.
+        </p>
+        <label class="small-label" for="readInput">Text to read aloud</label>
+        <textarea id="readInput" placeholder="Paste an article, homework, or any text here..."></textarea>
+
+        <div class="button-row">
+          <button class="btn primary" id="readPlayBtn">
+            ▶ Play
+          </button>
+          <button class="btn secondary" id="readStopBtn">
+            ⏹ Stop
+          </button>
+        </div>
+
+        <div class="slider-row">
+          <span>Reading speed</span>
+          <input type="range" id="readSpeed" min="0.6" max="1.6" step="0.1" value="1" />
+          <span id="readSpeedLabel">1.0×</span>
+        </div>
+
+        <div id="readStatus" class="status-text">
+          Tip: Try closing your eyes and just listening first.
+        </div>
+      </section>
+
+      <!-- SCAN & READ -->
+      <section id="scanSection" class="hidden">
+        <h2 class="section-title">Scan &amp; Read</h2>
+        <p class="section-subtitle">
+          Upload a clear photo of a page, worksheet, or sign. The app will read the text for you.
+        </p>
+
+        <div class="small-label">Choose an image file (photo / screenshot)</div>
+        <input type="file" id="scanFileInput" accept="image/*" />
+
+        <div class="button-row">
+          <button class="btn primary" id="scanProcessBtn">
+            📷 Scan &amp; Read
+          </button>
+          <button class="btn secondary" id="scanPlayBtn">
+            ▶ Play recognized text
+          </button>
+          <button class="btn secondary" id="scanStopBtn">
+            ⏹ Stop
+          </button>
+        </div>
+
+        <div id="scanStatus" class="status-text">
+          No image processed yet.
+        </div>
+
+        <label class="small-label" for="scanOutput">Recognized text</label>
+        <textarea id="scanOutput" placeholder="Recognized text will appear here..." spellcheck="false"></textarea>
+      </section>
+
+      <!-- WRITE HELPER -->
+      <section id="writeSection" class="hidden">
+        <h2 class="section-title">Write Helper</h2>
+        <p class="section-subtitle">
+          Type freely. Use <strong>Read Back</strong> to hear your writing and catch mistakes with your ears.
+        </p>
+
+        <div class="two-cols">
+          <div>
+            <label class="small-label" for="writeInput">Your writing</label>
+            <textarea id="writeInput" spellcheck="true" placeholder="Type a message, email, or paragraph here..."></textarea>
+
+            <div class="button-row">
+              <button class="btn primary" id="writeReadBtn">
+                ▶ Read Back
+              </button>
+              <button class="btn secondary" id="writeStopBtn">
+                ⏹ Stop
+              </button>
+            </div>
+
+            <div class="status-text">
+              Tip: Most browsers underline spelling errors for you automatically.
+            </div>
+          </div>
+
+          <div>
+            <div class="small-label">Quick checklist</div>
+            <ul style="margin-top: 0.25rem; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted);">
+              <li>Does it sound the way you wanted?</li>
+              <li>Are there extra or missing words?</li>
+              <li>Is it clear for someone who doesn’t know the context?</li>
+            </ul>
+            <div class="pill" style="margin-top: 0.5rem;">
+              🔊 Listening often catches mistakes that eyes miss.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIOBOOKS -->
+      <section id="audioSection" class="hidden">
+        <h2 class="section-title">Audiobooks</h2>
+        <p class="section-subtitle">
+          Tap a sample text to load it. Then press <strong>Play</strong> to listen while you follow along.
+        </p>
+
+        <div class="two-cols">
+          <div>
+            <div class="small-label">Sample texts</div>
+
+            <div class="list-card" data-book="shortStory">
+              <div>
+                <div class="list-card-title">Short Story – The Lost Key</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                  Easy reading, simple sentences.
+                </div>
+              </div>
+              <span class="tag">Level: Easy</span>
+            </div>
+
+            <div class="list-card" data-book="scienceNote">
+              <div>
+                <div class="list-card-title">Science Notes – Planets</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                  Informational style, like school notes.
+                </div>
+              </div>
+              <span class="tag">Level: Medium</span>
+            </div>
+
+            <div class="list-card" data-book="motivational">
+              <div>
+                <div class="list-card-title">Motivation – Small Steps</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                  Encouraging text about learning.
+                </div>
+              </div>
+              <span class="tag">Level: Easy</span>
+            </div>
+
+            <div class="status-text" id="audioBookStatus">
+              Choose a text to load it into the reader.
+            </div>
+          </div>
+
+          <div>
+            <label class="small-label" for="audioText">Current book text</label>
+            <textarea id="audioText" placeholder="Selected text will appear here..." spellcheck="false"></textarea>
+
+            <div class="button-row">
+              <button class="btn primary" id="audioPlayBtn">▶ Play</button>
+              <button class="btn secondary" id="audioStopBtn">⏹ Stop</button>
+            </div>
+
+            <div class="slider-row">
+              <span>Reading speed</span>
+              <input type="range" id="audioSpeed" min="0.6" max="1.6" step="0.1" value="1" />
+              <span id="audioSpeedLabel">1.0×</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE COACH -->
+      <section id="practiceSection" class="hidden">
+        <h2 class="section-title">Practice Coach</h2>
+        <p class="section-subtitle">
+          Listen to a word and try to type what you hear. This builds listening and spelling together.
+        </p>
+
+        <div class="practice-box">
+          <div class="small-label">1. Click "Play Word". 2. Type what you heard. 3. Press "Check".</div>
+
+          <div class="button-row">
+            <button class="btn primary" id="practicePlayBtn">▶ Play Word</button>
+            <button class="btn secondary" id="practiceNewWordBtn">🔁 New Word</button>
+          </div>
+
+          <div class="practice-word" id="practiceMaskedWord">
+            • • • • •
+          </div>
+
+          <label class="small-label" for="practiceInput">Type what you heard</label>
+          <input type="text" id="practiceInput" autocomplete="off" />
+
+          <div class="button-row" style="margin-bottom: 0;">
+            <button class="btn primary" id="practiceCheckBtn">✅ Check</button>
+            <button class="btn secondary" id="practiceShowBtn">👀 Show Answer</button>
+          </div>
+
+          <div id="practiceFeedback" class="status-text">
+            Score: <span id="practiceScore">0</span> correct.
+          </div>
+        </div>
+
+        <div class="pill">
+          ⭐ Short sessions (5–10 minutes) are enough. Stop when your brain feels tired.
+        </div>
+      </section>
+
+      <!-- COMFORT SETTINGS -->
+      <section id="settingsSection" class="hidden">
+        <h2 class="section-title">Comfort Settings</h2>
+        <p class="section-subtitle">
+          Adjust how everything looks so it feels gentle for your eyes and brain.
+        </p>
+
+        <div class="two-cols">
+          <div>
+            <div class="small-label">Font size</div>
+            <div class="slider-row">
+              <span>Smaller</span>
+              <input type="range" id="fontSizeSlider" min="16" max="28" value="18" />
+              <span>Bigger</span>
+            </div>
+
+            <div class="small-label">Line spacing</div>
+            <div class="slider-row">
+              <span>Tight</span>
+              <input type="range" id="lineHeightSlider" min="1.2" max="2.2" step="0.1" value="1.7" />
+              <span>Loose</span>
+            </div>
+
+            <div class="small-label">Letter spacing</div>
+            <div class="slider-row">
+              <span>Normal</span>
+              <input type="range" id="letterSpacingSlider" min="0" max="0.15" step="0.01" value="0.02" />
+              <span>Wide</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="small-label">Background color</div>
+            <div class="pill-toggle-group" id="bgColorGroup">
+              <button class="pill-toggle active" data-bg="dark">Dark (default)</button>
+              <button class="pill-toggle" data-bg="cream">Cream</button>
+              <button class="pill-toggle" data-bg="softBlue">Soft Blue</button>
+              <button class="pill-toggle" data-bg="softGreen">Soft Green</button>
+            </div>
+
+            <div style="margin-top: 0.8rem;" class="small-label">Quick presets</div>
+            <div class="pill-toggle-group">
+              <button class="pill-toggle" id="presetCalm">Calm reading</button>
+              <button class="pill-toggle" id="presetHighContrast">High contrast</button>
+            </div>
+
+            <div class="status-text" style="margin-top: 0.6rem;">
+              These settings affect this app only, not other apps on your device.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progressSection" class="hidden">
+        <h2 class="section-title">Progress</h2>
+        <p class="section-subtitle">
+          See your Practice Coach results for this profile.
+        </p>
+
+        <div id="progressSummary" class="practice-box">
+          Loading progress…
+        </div>
+
+        <div class="status-text">
+          Progress is stored only on this device and is separate for each profile.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- App Logic -->
+  <script>
+    // ---- Basic Speech Helper ----
+    const SpeechHelper = (() => {
+      let currentUtterance = null;
+
+      function speak(text, rate = 1) {
+        stop();
+        if (!("speechSynthesis" in window)) {
+          alert("Text-to-speech is not supported in this browser.");
+          return;
+        }
+        if (!text || !text.trim()) return;
+        currentUtterance = new SpeechSynthesisUtterance(text);
+        currentUtterance.rate = rate;
+        window.speechSynthesis.speak(currentUtterance);
+      }
+
+      function stop() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        currentUtterance = null;
+      }
+
+      return { speak, stop };
+    })();
+
+    // shared background mode
+    let currentBgMode = "dark";
+
+    // ---- Profile Manager (profiles + settings + stats) ----
+    const ProfileManager = (() => {
+      const STORAGE_KEY = "dyslexiaHelperProfiles_v1";
+      let profiles = [];
+      let currentId = null;
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          profiles = data.profiles || [];
+          currentId = data.currentId || (profiles[0] && profiles[0].id) || null;
+        } catch (e) {
+          console.warn("Could not load profiles:", e);
+          profiles = [];
+          currentId = null;
+        }
+      }
+
+      function saveToStorage() {
+        try {
+          const data = { profiles, currentId };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn("Could not save profiles:", e);
+        }
+      }
+
+      function createProfile(name = "Guest", ageGroup = "adult") {
+        const id = "p_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const profile = {
+          id,
+          name,
+          ageGroup,
+          createdAt: new Date().toISOString(),
+          settings: {
+            fontSize: 18,
+            lineHeight: 1.7,
+            letterSpacing: 0.02,
+            bgMode: "dark"
+          },
+          stats: {
+            practice: {
+              attempts: 0,
+              correct: 0
+            }
+          }
+        };
+        profiles.push(profile);
+        currentId = id;
+        saveToStorage();
+        return profile;
+      }
+
+      function ensureDefaultProfile() {
+        if (!profiles.length) {
+          createProfile("Guest", "adult");
+        }
+      }
+
+      function getCurrentProfile() {
+        if (!profiles.length) return null;
+        const found = profiles.find((p) => p.id === currentId);
+        return found || profiles[0];
+      }
+
+      function renderProfileSelect() {
+        if (!window.profileSelect) return;
+        profileSelect.innerHTML = "";
+        profiles.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.name || "Profile";
+          profileSelect.appendChild(opt);
+        });
+        const current = getCurrentProfile();
+        if (current) {
+          profileSelect.value = current.id;
+        }
+      }
+
+      function applyProfileSettingsToUI() {
+        const profile = getCurrentProfile();
+        if (!profile) return;
+        const s = profile.settings || {};
+        if (window.fontSizeSlider) {
+          fontSizeSlider.value = s.fontSize || 18;
+        }
+        if (window.lineHeightSlider) {
+          lineHeightSlider.value = s.lineHeight || 1.7;
+        }
+        if (window.letterSpacingSlider) {
+          letterSpacingSlider.value = s.letterSpacing || 0.02;
+        }
+
+        currentBgMode = s.bgMode || "dark";
+
+        // apply typography
+        applyTypography();
+
+        // apply background color selection
+        if (window.bgButtons) {
+          bgButtons.forEach((b) => b.classList.remove("active"));
+          const match = document.querySelector(
+            '.pill-toggle[data-bg="' + currentBgMode + '"]'
+          );
+          if (match) match.classList.add("active");
+
+          if (currentBgMode === "dark") {
+            document.documentElement.style.setProperty("--bg-color", "#111827");
+            document.documentElement.style.setProperty("--card-color", "#1f2937");
+          } else if (currentBgMode === "cream") {
+            document.documentElement.style.setProperty("--bg-color", "#f4f0e6");
+            document.documentElement.style.setProperty("--card-color", "#fefaf2");
+          } else if (currentBgMode === "softBlue") {
+            document.documentElement.style.setProperty("--bg-color", "#dbeafe");
+            document.documentElement.style.setProperty("--card-color", "#eff6ff");
+          } else if (currentBgMode === "softGreen") {
+            document.documentElement.style.setProperty("--bg-color", "#dcfce7");
+            document.documentElement.style.setProperty("--card-color", "#ecfdf5");
+          }
+          document.body.style.background = "var(--bg-color)";
+        }
+        updateStatsUI();
+      }
+
+      function syncSettingsFromUI() {
+        const profile = getCurrentProfile();
+        if (!profile) return;
+        profile.settings = profile.settings || {};
+        profile.settings.fontSize = Number(fontSizeSlider.value || 18);
+        profile.settings.lineHeight = Number(lineHeightSlider.value || 1.7);
+        profile.settings.letterSpacing = Number(letterSpacingSlider.value || 0.02);
+        profile.settings.bgMode = currentBgMode || "dark";
+        saveToStorage();
+      }
+
+      function updateStatsUI() {
+        const profile = getCurrentProfile();
+        if (!profile) return;
+        const stats = (profile.stats && profile.stats.practice) || {
+          attempts: 0,
+          correct: 0
+        };
+        const attempts = stats.attempts || 0;
+        const correct = stats.correct || 0;
+        const accuracy = attempts ? Math.round((correct / attempts) * 100) : 0;
+
+        if (window.practiceScoreSpan) {
+          practiceScoreSpan.textContent = correct;
+        }
+        if (window.progressSummary) {
+          progressSummary.innerHTML = `
+            <div style="font-size:0.95rem; margin-bottom:0.4rem;">
+              Profile: <strong>${profile.name}</strong>
+            </div>
+            <div style="font-size:1.1rem; margin-bottom:0.4rem;">
+              Practice accuracy: <strong>${accuracy}%</strong>
+            </div>
+            <div style="font-size:0.9rem;">
+              Total attempts: <strong>${attempts}</strong><br/>
+              Total correct: <strong>${correct}</strong>
+            </div>
+          `;
+        }
+      }
+
+      function selectProfile(id) {
+        currentId = id;
+        saveToStorage();
+        renderProfileSelect();
+        applyProfileSettingsToUI();
+      }
+
+      function recordPracticeAttempt(isCorrect) {
+        const profile = getCurrentProfile();
+        if (!profile) return;
+        profile.stats = profile.stats || {};
+        profile.stats.practice = profile.stats.practice || {
+          attempts: 0,
+          correct: 0
+        };
+        profile.stats.practice.attempts++;
+        if (isCorrect) profile.stats.practice.correct++;
+        saveToStorage();
+        updateStatsUI();
+      }
+
+      function getStats() {
+        const profile = getCurrentProfile();
+        const base = { practice: { attempts: 0, correct: 0 } };
+        if (
+          !profile ||
+          !profile.stats ||
+          !profile.stats.practice
+        )
+          return base;
+        return {
+          practice: {
+            attempts: profile.stats.practice.attempts || 0,
+            correct: profile.stats.practice.correct || 0
+          }
+        };
+      }
+
+      function init() {
+        loadFromStorage();
+        ensureDefaultProfile();
+        renderProfileSelect();
+        applyProfileSettingsToUI();
+      }
+
+      function addProfileByPrompt() {
+        const name = (prompt("Profile name (e.g., Alex, Child, Teen):") || "").trim();
+        if (!name) return;
+        const ageGroup = (prompt("Age group (child/teen/adult)? (optional)") || "").trim().toLowerCase() || "unspecified";
+        createProfile(name, ageGroup);
+        renderProfileSelect();
+        applyProfileSettingsToUI();
+      }
+
+      return {
+        init,
+        selectProfile,
+        syncSettingsFromUI,
+        recordPracticeAttempt,
+        getStats,
+        getCurrentProfile,
+        addProfileByPrompt
+      };
+    })();
+
+    // ---- DOM references ----
+    const navButtons = document.querySelectorAll(".nav-button");
+    const sections = {
+      readSection: document.getElementById("readSection"),
+      scanSection: document.getElementById("scanSection"),
+      writeSection: document.getElementById("writeSection"),
+      audioSection: document.getElementById("audioSection"),
+      practiceSection: document.getElementById("practiceSection"),
+      settingsSection: document.getElementById("settingsSection"),
+      progressSection: document.getElementById("progressSection")
+    };
+
+    const profileSelect = document.getElementById("profileSelect");
+    const addProfileBtn = document.getElementById("addProfileBtn");
+    const voiceBtn = document.getElementById("voiceBtn");
+
+    // ---- Navigation between sections ----
+    function openSectionById(id) {
+      navButtons.forEach((btn) => {
+        const target = btn.getAttribute("data-section");
+        if (target === id) {
+          btn.click();
+        }
+      });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-section");
+        // set active button
+        navButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        // show correct section
+        Object.entries(sections).forEach(([id, el]) => {
+          if (id === target) {
+            el.classList.remove("hidden");
+          } else {
+            el.classList.add("hidden");
+          }
+        });
+        // stop reading when switching
+        SpeechHelper.stop();
+      });
+    });
+
+    // ---- Read to Me section ----
+    const readInput = document.getElementById("readInput");
+    const readPlayBtn = document.getElementById("readPlayBtn");
+    const readStopBtn = document.getElementById("readStopBtn");
+    const readSpeed = document.getElementById("readSpeed");
+    const readSpeedLabel = document.getElementById("readSpeedLabel");
+    const readStatus = document.getElementById("readStatus");
+
+    readSpeed.addEventListener("input", () => {
+      readSpeedLabel.textContent = `${Number(readSpeed.value).toFixed(1)}×`;
+    });
+
+    readPlayBtn.addEventListener("click", () => {
+      const text = readInput.value;
+      if (!text.trim()) {
+        readStatus.textContent = "Please type or paste some text first.";
+        readStatus.classList.remove("positive", "negative");
+        return;
+      }
+      SpeechHelper.speak(text, Number(readSpeed.value));
+      readStatus.textContent = "Reading… you can press Stop at any time.";
+      readStatus.classList.remove("negative");
+      readStatus.classList.add("positive");
+    });
+
+    readStopBtn.addEventListener("click", () => {
+      SpeechHelper.stop();
+      readStatus.textContent = "Stopped. You can edit the text and play again.";
+      readStatus.classList.remove("positive", "negative");
+    });
+
+    // ---- Scan & Read section ----
+    const scanFileInput = document.getElementById("scanFileInput");
+    const scanProcessBtn = document.getElementById("scanProcessBtn");
+    const scanPlayBtn = document.getElementById("scanPlayBtn");
+    const scanStopBtn = document.getElementById("scanStopBtn");
+    const scanStatus = document.getElementById("scanStatus");
+    const scanOutput = document.getElementById("scanOutput");
+
+    scanProcessBtn.addEventListener("click", async () => {
+      const file = scanFileInput.files && scanFileInput.files[0];
+      if (!file) {
+        scanStatus.textContent = "Please choose an image first.";
+        scanStatus.classList.add("negative");
+        return;
+      }
+      scanStatus.textContent = "Processing image… this can take a little while.";
+      scanStatus.classList.remove("negative", "positive");
+      scanProcessBtn.disabled = true;
+
+      try {
+        const imageUrl = URL.createObjectURL(file);
+        const result = await Tesseract.recognize(imageUrl, "eng", {
+          logger: (m) => {
+            if (m.status === "recognizing text") {
+              scanStatus.textContent =
+                "Recognizing text… " + Math.round(m.progress * 100) + "%";
+            }
+          }
+        });
+        scanOutput.value = result.data.text;
+        scanStatus.textContent = "Done! Check the text and press Play to listen.";
+        scanStatus.classList.add("positive");
+        URL.revokeObjectURL(imageUrl);
+      } catch (e) {
+        console.error(e);
+        scanStatus.textContent =
+          "Something went wrong. Try a clearer, well-lit image.";
+        scanStatus.classList.add("negative");
+      } finally {
+        scanProcessBtn.disabled = false;
+      }
+    });
+
+    scanPlayBtn.addEventListener("click", () => {
+      const text = scanOutput.value;
+      if (!text.trim()) {
+        scanStatus.textContent = "No text to read yet. Scan an image first.";
+        scanStatus.classList.add("negative");
+        return;
+      }
+      SpeechHelper.speak(text, 1);
+      scanStatus.textContent = "Reading recognized text…";
+      scanStatus.classList.add("positive");
+    });
+
+    scanStopBtn.addEventListener("click", () => {
+      SpeechHelper.stop();
+      scanStatus.textContent = "Stopped.";
+      scanStatus.classList.remove("positive");
+    });
+
+    // ---- Write Helper section ----
+    const writeInput = document.getElementById("writeInput");
+    const writeReadBtn = document.getElementById("writeReadBtn");
+    const writeStopBtn = document.getElementById("writeStopBtn");
+
+    writeReadBtn.addEventListener("click", () => {
+      const text = writeInput.value;
+      if (!text.trim()) return;
+      SpeechHelper.speak(text, 1);
+    });
+
+    writeStopBtn.addEventListener("click", () => {
+      SpeechHelper.stop();
+    });
+
+    // ---- Audiobooks section ----
+    const audioText = document.getElementById("audioText");
+    const audioPlayBtn = document.getElementById("audioPlayBtn");
+    const audioStopBtn = document.getElementById("audioStopBtn");
+    const audioSpeed = document.getElementById("audioSpeed");
+    const audioSpeedLabel = document.getElementById("audioSpeedLabel");
+    const audioBookStatus = document.getElementById("audioBookStatus");
+
+    const sampleBooks = {
+      shortStory: `
+The rain had finally stopped. 
+Lena stepped outside and felt the cool air on her face. 
+She reached into her pocket and smiled. The small silver key was still there.
+
+For weeks she had walked past the old blue door at the end of the street.
+Today she was ready to see what was behind it.
+
+Her hands shook as she slid the key into the lock. 
+The key turned easily, like it had been waiting just for her.
+      `.trim(),
+      scienceNote: `
+Our solar system has eight major planets that orbit the Sun.
+
+Closest to the Sun is Mercury. 
+Then comes Venus, Earth, and Mars. 
+These planets are made mostly of rock and metal.
+
+Farther out are the gas giants: Jupiter and Saturn.
+Beyond them are Uranus and Neptune.
+
+Each planet has its own size, color, and number of moons.
+Astronomers use telescopes to study them in more detail.
+      `.trim(),
+      motivational: `
+Learning with a busy brain can feel hard, but it does not mean you are weak.
+
+Your brain may need information in a different way:
+more time, more breaks, more sound, more color.
+
+Every time you try again, you are training your brain.
+Small steps still count as real progress.
+
+You are not behind. You are building your own path.
+      `.trim()
+    };
+
+    document.querySelectorAll(".list-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.getAttribute("data-book");
+        audioText.value = sampleBooks[key] || "";
+        audioBookStatus.textContent = "Loaded text. Press Play to listen.";
+      });
+    });
+
+    audioSpeed.addEventListener("input", () => {
+      audioSpeedLabel.textContent = `${Number(audioSpeed.value).toFixed(1)}×`;
+    });
+
+    audioPlayBtn.addEventListener("click", () => {
+      const text = audioText.value;
+      if (!text.trim()) {
+        audioBookStatus.textContent = "Choose a sample text first.";
+        return;
+      }
+      SpeechHelper.speak(text, Number(audioSpeed.value));
+      audioBookStatus.textContent = "Playing. You can follow with your eyes or just listen.";
+    });
+
+    audioStopBtn.addEventListener("click", () => {
+      SpeechHelper.stop();
+      audioBookStatus.textContent = "Stopped.";
+    });
+
+    // ---- Practice Coach section ----
+    const practiceWords = [
+      "planet",
+      "river",
+      "pocket",
+      "silver",
+      "window",
+      "school",
+      "dragon",
+      "yellow",
+      "picture",
+      "garden",
+      "thunder",
+      "shadow",
+      "simple",
+      "middle",
+      "strong",
+      "quiet"
+    ];
+
+    let currentPracticeWord = "";
+
+    const practicePlayBtn = document.getElementById("practicePlayBtn");
+    const practiceNewWordBtn = document.getElementById("practiceNewWordBtn");
+    const practiceMaskedWord = document.getElementById("practiceMaskedWord");
+    const practiceInput = document.getElementById("practiceInput");
+    const practiceCheckBtn = document.getElementById("practiceCheckBtn");
+    const practiceShowBtn = document.getElementById("practiceShowBtn");
+    const practiceFeedback = document.getElementById("practiceFeedback");
+    const practiceScoreSpan = document.getElementById("practiceScore");
+
+    function pickNewWord() {
+      const index = Math.floor(Math.random() * practiceWords.length);
+      currentPracticeWord = practiceWords[index];
+      practiceMaskedWord.textContent = "•".repeat(currentPracticeWord.length);
+      practiceInput.value = "";
+      const stats = ProfileManager.getStats();
+      practiceFeedback.textContent = `New word chosen. Click "Play Word" and listen carefully. Score: ${stats.practice.correct}`;
+    }
+
+    practiceNewWordBtn.addEventListener("click", () => {
+      pickNewWord();
+    });
+
+    practicePlayBtn.addEventListener("click", () => {
+      if (!currentPracticeWord) pickNewWord();
+      SpeechHelper.speak(currentPracticeWord, 0.9);
+    });
+
+    practiceCheckBtn.addEventListener("click", () => {
+      if (!currentPracticeWord) {
+        practiceFeedback.textContent = "Press New Word first.";
+        return;
+      }
+      const guess = practiceInput.value.trim().toLowerCase();
+      if (!guess) return;
+      if (guess === currentPracticeWord.toLowerCase()) {
+        ProfileManager.recordPracticeAttempt(true);
+        const stats = ProfileManager.getStats();
+        practiceFeedback.textContent = `✅ Correct! The word was "${currentPracticeWord}". Score: ${stats.practice.correct}`;
+        practiceFeedback.classList.add("positive");
+        practiceFeedback.classList.remove("negative");
+      } else {
+        ProfileManager.recordPracticeAttempt(false);
+        const stats = ProfileManager.getStats();
+        practiceFeedback.textContent = `❌ Not quite. You typed "${guess}". Try again or press Show Answer. Score: ${stats.practice.correct}`;
+        practiceFeedback.classList.add("negative");
+        practiceFeedback.classList.remove("positive");
+      }
+    });
+
+    practiceShowBtn.addEventListener("click", () => {
+      if (!currentPracticeWord) {
+        practiceFeedback.textContent = "No active word. Press New Word.";
+        return;
+      }
+      const stats = ProfileManager.getStats();
+      practiceMaskedWord.textContent = currentPracticeWord;
+      practiceFeedback.textContent = `The word is "${currentPracticeWord}". Score: ${stats.practice.correct}`;
+    });
+
+    // ---- Comfort Settings section ----
+    const fontSizeSlider = document.getElementById("fontSizeSlider");
+    const lineHeightSlider = document.getElementById("lineHeightSlider");
+    const letterSpacingSlider = document.getElementById("letterSpacingSlider");
+    const bgColorGroup = document.getElementById("bgColorGroup");
+    const bgButtons = bgColorGroup.querySelectorAll(".pill-toggle");
+    const presetCalm = document.getElementById("presetCalm");
+    const presetHighContrast = document.getElementById("presetHighContrast");
+    const progressSummary = document.getElementById("progressSummary");
+
+    function applyTypography() {
+      const size = fontSizeSlider.value + "px";
+      const lineHeight = lineHeightSlider.value;
+      const letterSpacing = letterSpacingSlider.value + "em";
+      document.documentElement.style.setProperty("--font-size-base", size);
+      document.documentElement.style.setProperty("--line-height-base", lineHeight);
+      document.documentElement.style.setProperty("--letter-spacing-base", letterSpacing);
+    }
+
+    fontSizeSlider.addEventListener("input", () => {
+      applyTypography();
+      ProfileManager.syncSettingsFromUI();
+    });
+
+    lineHeightSlider.addEventListener("input", () => {
+      applyTypography();
+      ProfileManager.syncSettingsFromUI();
+    });
+
+    letterSpacingSlider.addEventListener("input", () => {
+      applyTypography();
+      ProfileManager.syncSettingsFromUI();
+    });
+
+    bgButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bgButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.getAttribute("data-bg");
+        currentBgMode = mode;
+        if (mode === "dark") {
+          document.documentElement.style.setProperty("--bg-color", "#111827");
+          document.documentElement.style.setProperty("--card-color", "#1f2937");
+        } else if (mode === "cream") {
+          document.documentElement.style.setProperty("--bg-color", "#f4f0e6");
+          document.documentElement.style.setProperty("--card-color", "#fefaf2");
+        } else if (mode === "softBlue") {
+          document.documentElement.style.setProperty("--bg-color", "#dbeafe");
+          document.documentElement.style.setProperty("--card-color", "#eff6ff");
+        } else if (mode === "softGreen") {
+          document.documentElement.style.setProperty("--bg-color", "#dcfce7");
+          document.documentElement.style.setProperty("--card-color", "#ecfdf5");
+        }
+        document.body.style.background = "var(--bg-color)";
+        ProfileManager.syncSettingsFromUI();
+      });
+    });
+
+    presetCalm.addEventListener("click", () => {
+      fontSizeSlider.value = 20;
+      lineHeightSlider.value = 1.9;
+      letterSpacingSlider.value = 0.04;
+      applyTypography();
+      currentBgMode = "cream";
+      bgButtons.forEach((b) => b.classList.remove("active"));
+      bgColorGroup.querySelector('[data-bg="cream"]').classList.add("active");
+      document.documentElement.style.setProperty("--bg-color", "#f4f0e6");
+      document.documentElement.style.setProperty("--card-color", "#fefaf2");
+      document.body.style.background = "var(--bg-color)";
+      ProfileManager.syncSettingsFromUI();
+    });
+
+    presetHighContrast.addEventListener("click", () => {
+      fontSizeSlider.value = 22;
+      lineHeightSlider.value = 1.6;
+      letterSpacingSlider.value = 0.05;
+      applyTypography();
+      currentBgMode = "dark";
+      bgButtons.forEach((b) => b.classList.remove("active"));
+      bgColorGroup.querySelector('[data-bg="dark"]').classList.add("active");
+      document.documentElement.style.setProperty("--bg-color", "#020617");
+      document.documentElement.style.setProperty("--card-color", "#020617");
+      document.body.style.background = "var(--bg-color)";
+      ProfileManager.syncSettingsFromUI();
+    });
+
+    // ---- Profiles UI ----
+    addProfileBtn.addEventListener("click", () => {
+      ProfileManager.addProfileByPrompt();
+    });
+
+    profileSelect.addEventListener("change", () => {
+      ProfileManager.selectProfile(profileSelect.value);
+      // also refresh practice word feedback score
+      const stats = ProfileManager.getStats();
+      practiceFeedback.textContent = `Profile changed. Score: ${stats.practice.correct}`;
+    });
+
+    // ---- Voice Commands ----
+    let recognition = null;
+
+    function handleVoiceCommand(text) {
+      const phrase = text.toLowerCase();
+      // navigation
+      if (phrase.includes("read")) {
+        openSectionById("readSection");
+      }
+      if (phrase.includes("scan")) {
+        openSectionById("scanSection");
+      }
+      if (phrase.includes("write") || phrase.includes("writing")) {
+        openSectionById("writeSection");
+      }
+      if (phrase.includes("audio") || phrase.includes("book")) {
+        openSectionById("audioSection");
+      }
+      if (phrase.includes("practice") || phrase.includes("coach")) {
+        openSectionById("practiceSection");
+      }
+      if (phrase.includes("settings")) {
+        openSectionById("settingsSection");
+      }
+      if (phrase.includes("progress")) {
+        openSectionById("progressSection");
+      }
+
+      // playback commands
+      if (phrase.includes("play word")) {
+        practicePlayBtn.click();
+      } else if (phrase.includes("new word")) {
+        practiceNewWordBtn.click();
+      } else if (phrase.includes("check")) {
+        practiceCheckBtn.click();
+      } else if (phrase.includes("show answer")) {
+        practiceShowBtn.click();
+      } else if (phrase.includes("play text") || phrase.includes("play") && phrase.includes("read")) {
+        readPlayBtn.click();
+      } else if (phrase.includes("stop")) {
+        SpeechHelper.stop();
+      }
+    }
+
+    if ("SpeechRecognition" in window || "webkitSpeechRecognition" in window) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SR();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        voiceBtn.classList.add("voice-active");
+        voiceBtn.textContent = "🎙 Listening…";
+      };
+      recognition.onend = () => {
+        voiceBtn.classList.remove("voice-active");
+        voiceBtn.textContent = "🎙 Voice";
+      };
+      recognition.onerror = () => {
+        voiceBtn.classList.remove("voice-active");
+        voiceBtn.textContent = "🎙 Voice";
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript || "";
+        handleVoiceCommand(transcript);
+      };
+
+      voiceBtn.addEventListener("click", () => {
+        try {
+          recognition.start();
+        } catch (e) {
+          // ignore "already started" errors
+        }
+      });
+    } else {
+      voiceBtn.disabled = true;
+      voiceBtn.title = "Voice commands not supported in this browser.";
+    }
+
+    // ---- Initialize ----
+    applyTypography();
+    ProfileManager.init();
+    pickNewWord();
+  </script>
+</body>
+</html>
